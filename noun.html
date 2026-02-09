@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noun Flashcard</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .flashcard {
+            width: 300px;
+            height: 200px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .flashcard:hover {
+            transform: scale(1.05);
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 5px;
+            font-size: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #43a047;
+        }
+    </style>
+</head>
+<body>
+    <h1>Under Construction</h1>
+    <button><a href="index.html">back</a></button>
+    <div class="container">
+        <div class="flashcard" id="card">사과</div>
+
+        <div>
+            <button onclick="nextCard()">Next</button>
+            <button onclick="swapLanguage()">Swap</button>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById("card");
+
+        const words = [
+            { word: "오다", meaning: "To Come" },
+            { word: "먹다", meaning: "To Eat" },
+            { word: "물", meaning: "Water 💧" },
+            { word: "학교", meaning: "School 🏫" },
+            { word: "집", meaning: "House 🏠" }
+        ];
+
+        let currentIndex = 0;
+        let isFront = true;
+        let frontLanguage = "korean"; // or "english"
+
+        function showFront() {
+            card.textContent =
+                frontLanguage === "korean"
+                ? words[currentIndex].word
+                : words[currentIndex].meaning;
+        }
+
+        card.addEventListener("click", () => {
+            if (isFront) {
+                card.textContent =
+                    frontLanguage === "korean"
+                    ? words[currentIndex].meaning
+                    : words[currentIndex].word;
+            } else {
+                showFront();
+            }
+            isFront = !isFront;
+        });
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % words.length;
+            isFront = true;
+            showFront();
+        }
+
+        function swapLanguage() {
+            frontLanguage = frontLanguage === "korean" ? "english" : "korean";
+            isFront = true;
+            showFront();
+        }
+    </script>
+
+</body>
+</html>
